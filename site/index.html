@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Groundrig</title>
+    <meta name="description" content="Groundrig is a Rust kit for building an agent harness: the tools, checks, skills, hooks, budgets, and approval points around a model.">
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="./">
+          <img src="./favicon.svg" alt="">
+          Groundrig
+        </a>
+        <nav class="nav" aria-label="Page">
+          <a href="#surfaces">Surfaces</a>
+          <a href="#workflow">How it works</a>
+          <a href="#patterns">Patterns</a>
+          <a href="#guardrails">Guardrails</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="content">
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <p class="kicker">Rust agent harness kit</p>
+            <h1>Groundrig</h1>
+            <p class="lead">A Rust kit for building an agent harness: the tools, checks, skills, hooks, budgets, and approval points around a model. One core crate, <code>groundrig-core</code>, is reachable four ways.</p>
+            <ul class="hero-points">
+              <li>Library</li>
+              <li>CLI</li>
+              <li>HTTP API</li>
+              <li>MCP Server</li>
+            </ul>
+          </div>
+          <figure class="code-block">
+            <figcaption class="code-label">CLI workflow</figcaption>
+            <pre><code><span class="code-muted"># scan a codebase, then build and run a harness</span>
+<span class="tok">groundrig</span> <span class="tok">scan</span> <span class="tok">tests/fixtures/sample_app</span> <span class="tok">--output</span> <span class="tok">scan-report</span> <span class="tok">--provider</span> <span class="tok">fake</span>
+<span class="tok">groundrig</span> <span class="tok">build</span> <span class="tok">examples/weekly-status.automation.yaml</span> <span class="tok">--dir</span> <span class="tok">builds</span>
+<span class="tok">groundrig</span> <span class="tok">run</span> <span class="tok">builds/weekly-status</span> <span class="tok">--provider</span> <span class="tok">fake</span> <span class="tok">--approval</span> <span class="tok">auto</span></code></pre>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" id="surfaces">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">Four surfaces</p>
+            <h2>One core crate, four ways in</h2>
+            <p>The CLI binary links the API and MCP crates, so one release binary can scan, build, run, serve, and speak MCP.</p>
+          </div>
+          <div class="card-grid">
+            <article class="card">
+              <span class="card-label">Library</span>
+              <h3>groundrig-core</h3>
+              <p>Call the harness from Rust with <code>scan_path</code>, <code>build_automation</code>, and <code>run_harness</code>.</p>
+              <p class="meta">scan_path · build_automation · run_harness</p>
+            </article>
+            <article class="card">
+              <span class="card-label">CLI</span>
+              <h3>groundrig-cli</h3>
+              <p>The <code>groundrig</code> command is a single release binary for local scan, build, run, serve, and MCP use.</p>
+              <p class="meta">groundrig</p>
+            </article>
+            <article class="card">
+              <span class="card-label">HTTP API</span>
+              <h3>groundrig-api</h3>
+              <p>Start it with <code>groundrig serve</code> or <code>groundrig-api</code>. <code>/health</code> is open. <code>/v1/*</code> requires <code>Authorization: Bearer</code> or <code>X-API-Key</code>.</p>
+              <p class="meta">templates · harnesses · scans · builds · runs · logs · approvals</p>
+            </article>
+            <article class="card">
+              <span class="card-label">MCP Server</span>
+              <h3>groundrig-mcp</h3>
+              <p>Start it with <code>groundrig mcp</code> or <code>groundrig-mcp</code>. It speaks stdio via <code>rmcp</code>.</p>
+              <p class="meta">scan · build · list_templates · create_harness · run_workflow · get_run · approve_run</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="workflow">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">How it works</p>
+            <h2>Scan, build, run, install</h2>
+            <p>Each step stays explicit: reports name real files, builds declare completion gates, and runs use approval modes.</p>
+          </div>
+          <div class="step-grid">
+            <article class="step">
+              <span class="step-index">01 Scan</span>
+              <h3>Read the codebase</h3>
+              <p><code>groundrig scan</code> writes <code>report.md</code> and <code>report.json</code> with real file paths, line numbers, automation opportunities, suggested patterns, and effort or value estimates.</p>
+            </article>
+            <article class="step">
+              <span class="step-index">02 Build</span>
+              <h3>Declare the harness</h3>
+              <p>Build from <code>automation.yaml</code> with <code>tasks</code>, <code>guidelines</code>, and <code>completion</code> gates, or from a scan report opportunity. Completion checks include <code>file exists</code>, <code>file contains</code>, <code>file not contains</code>, and <code>command</code>.</p>
+            </article>
+            <article class="step">
+              <span class="step-index">03 Run</span>
+              <h3>Keep the run bounded</h3>
+              <p>Runs use approval modes <code>auto</code>, <code>deny</code>, <code>pause</code>, and <code>prompt</code>, plus token budgets and built-in tools: <code>read_skill</code>, <code>write_output</code>, <code>echo_note</code>, <code>write_digest</code>, <code>run_repo_tests</code>, <code>open_pull_request</code>, <code>list_repositories</code>, and <code>repo_snapshot</code>.</p>
+            </article>
+            <article class="step">
+              <span class="step-index">04 Install</span>
+              <h3>Drop it into a repository</h3>
+              <p><code>groundrig install</code> writes <code>AGENTS.md</code>, <code>skills/</code>, <code>.harness/</code>, <code>.github/workflows/groundrig.yml</code>, <code>groundrig.gitlab-ci.yml</code>, and <code>.githooks/pre-push</code>.</p>
+            </article>
+          </div>
+          <div class="stack" style="margin-top: 1rem;">
+            <figure class="code-block">
+              <figcaption class="code-label">automation.yaml completion gates</figcaption>
+              <pre><code><span class="code-muted"># required fields: tasks, guidelines, completion</span>
+completion:
+  - file exists: output/note.md
+  - file contains: output/status.md :: weekly status
+  - file not contains: output/status.md :: sk-
+  - command: printf checks-wired</code></pre>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="patterns">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">Patterns and providers</p>
+            <h2>Choose a pattern and a model host</h2>
+            <p>Orchestration stays named and inspectable. Providers include a deterministic local option for testing.</p>
+          </div>
+          <div class="split-grid">
+            <article class="panel">
+              <h3>Orchestration patterns</h3>
+              <p>A scan can suggest a pattern. Builds keep that choice in the harness.</p>
+              <ul class="chip-row">
+                <li>single-loop</li>
+                <li>planner-evaluator</li>
+                <li>fan-out-verify</li>
+                <li>moe-router</li>
+              </ul>
+            </article>
+            <article class="panel">
+              <h3>Model providers</h3>
+              <p>Use Anthropic, OpenAI, or an OpenAI-compatible endpoint, including xAI. The <code>fake</code> provider is deterministic and meant for local testing.</p>
+              <ul class="chip-row">
+                <li>anthropic</li>
+                <li>openai</li>
+                <li>openai-compatible</li>
+                <li>xai</li>
+                <li>fake</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="guardrails">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">Built-in guardrails</p>
+            <h2>Approvals, path checks, and a pre-push hook</h2>
+            <p>Safety hooks ship with the kit: an approval gate, a path guard, and a pre-push hook.</p>
+          </div>
+          <div class="guard-grid">
+            <article class="panel">
+              <h3>Run controls</h3>
+              <ul>
+                <li>Approval modes: <code>auto</code>, <code>deny</code>, <code>pause</code>, <code>prompt</code></li>
+                <li>Token budgets cap a run</li>
+                <li>Completion gates decide whether the work is done</li>
+                <li>HTTP <code>/v1/*</code> stays behind <code>Authorization: Bearer</code> or <code>X-API-Key</code></li>
+              </ul>
+            </article>
+            <article class="panel">
+              <h3>Repository safety</h3>
+              <ul>
+                <li><code>open_pull_request</code> never pushes</li>
+                <li><code>open_pull_request</code> refuses <code>main</code> and <code>master</code></li>
+                <li>Install writes <code>.githooks/pre-push</code></li>
+                <li>OCI Dockerfile with Docker and Podman support through <code>scripts/container</code></li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p><strong>Groundrig</strong> is a Rust kit for building an agent harness.</p>
+        <p>Library, CLI, HTTP API, and MCP.</p>
+      </div>
+    </footer>
+  </body>
+</html>
