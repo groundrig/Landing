@@ -2,6 +2,8 @@
 
 Product overview site for Groundrig, a Rust kit for building an agent harness.
 
+![Groundrig: one core crate, four ways in](docs/images/groundrig-four-surfaces.png)
+
 ## Local preview
 
 ```bash
